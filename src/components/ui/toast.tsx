@@ -23,6 +23,14 @@ export interface ToastItem {
 interface ToastContextValue {
   toasts: ToastItem[];
   addToast: (toast: Omit<ToastItem, 'id'>) => void;
+  showToast: (options: {
+    title: string;
+    description?: React.ReactNode;
+    message?: React.ReactNode;
+    type?: ButtonColor;
+    color?: ButtonColor;
+    duration?: number;
+  }) => void;
   removeToast: (id: string) => void;
 }
 
@@ -120,8 +128,25 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
+  const showToast = (options: {
+    title: string;
+    description?: React.ReactNode;
+    message?: React.ReactNode;
+    type?: ButtonColor;
+    color?: ButtonColor;
+    duration?: number;
+  }) => {
+    addToast({
+      title: options.title,
+      description: options.description,
+      message: options.message || options.description,
+      color: options.color || options.type || 'primary',
+      duration: options.duration,
+    });
+  };
+
   return (
-    <ToastContext.Provider value={{ toasts, addToast, removeToast }}>
+    <ToastContext.Provider value={{ toasts, addToast, showToast, removeToast }}>
       {children}
       {/* Toast container pinned to bottom-end (RTL bottom-start / LTR bottom-end) */}
       <div

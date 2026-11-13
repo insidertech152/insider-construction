@@ -45,7 +45,7 @@ export function ListPageTemplate({
   const { language } = useTranslation();
 
   return (
-    <div className="space-y-6 font-sans">
+    <div className="space-y-10 font-sans">
       {/* 1. Page Header */}
       <PageHeader
         title={title}
@@ -79,7 +79,7 @@ export function ListPageTemplate({
 
       {/* 2. Top Stats Grid: StatCards + SummaryCard */}
       {(statCards || summaryCard) && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-2">
           {statCards}
           {summaryCard && <div className="lg:col-span-1">{summaryCard}</div>}
         </div>

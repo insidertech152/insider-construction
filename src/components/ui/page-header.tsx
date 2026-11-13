@@ -26,12 +26,12 @@ export function PageHeader({
       {...props}
     >
       <div className="min-w-0">
-        <h1 className="text-xl font-medium text-text-primary tracking-tight">
+        <h1 className="text-[22px] font-semibold text-text-primary tracking-tight leading-tight">
           {title}
         </h1>
 
         {breadcrumbs && breadcrumbs.length > 0 && (
-          <div className="mt-1">
+          <div className="mt-3">
             <Breadcrumb items={breadcrumbs} />
           </div>
         )}

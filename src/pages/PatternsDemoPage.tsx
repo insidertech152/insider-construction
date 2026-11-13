@@ -436,7 +436,7 @@ export function PatternsDemoPage() {
 
   return (
     <AppShell currentRoute="/patterns-demo">
-      <div className="space-y-8 font-sans pb-16">
+      <div className="space-y-10 font-sans pb-16">
         {/* Page Showcase Title & Role Banner */}
         <div className="bg-card-bg border border-border rounded-[8px] p-5 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div>
@@ -719,7 +719,7 @@ export function PatternsDemoPage() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               <StatCard
                 label={language === 'ar' ? 'إجمالي عقود التشطيب (ج.م)' : 'Total Contracts (EGP)'}
                 value="3,150,000"

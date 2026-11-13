@@ -84,7 +84,7 @@ export function StatCard({
   return (
     <div
       className={cn(
-        'bg-card-bg border-0 rounded-sm p-6 shadow-card transition-shadow flex flex-col justify-between overflow-hidden relative font-sans',
+        'bg-card-bg border-0 rounded-sm p-7 shadow-card transition-shadow flex flex-col justify-between overflow-hidden relative font-sans',
         className
       )}
     >

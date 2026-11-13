@@ -21,7 +21,7 @@ export function Breadcrumb({
 }: BreadcrumbProps) {
   const defaultSeparator = (
     <CaretRight
-      className="w-3 h-3 text-text-muted shrink-0 transition-transform duration-150 rtl:rotate-180"
+      className="w-3.5 h-3.5 text-secondary-400 shrink-0 transition-transform duration-150 rtl:rotate-180"
       weight="bold"
       aria-hidden="true"
     />
@@ -29,16 +29,16 @@ export function Breadcrumb({
 
   return (
     <nav aria-label="Breadcrumb" className={cn('flex items-center', className)} {...props}>
-      <ol className="flex items-center gap-1.5 text-xs text-text-muted flex-wrap">
+      <ol className="flex items-center gap-1.5 text-[13px] text-secondary-400 flex-wrap">
         {items.map((item, index) => {
           const isLast = index === items.length - 1 || item.isCurrent;
 
           return (
-            <li key={index} className="flex items-center gap-1.5 text-xs">
+            <li key={index} className="flex items-center gap-1.5 text-[13px]">
               {index > 0 && <span className="flex items-center">{separator || defaultSeparator}</span>}
               {isLast ? (
                 <span
-                  className="font-normal text-text-muted/75"
+                  className="font-normal text-secondary-400"
                   aria-current="page"
                 >
                   {item.label}
@@ -46,12 +46,12 @@ export function Breadcrumb({
               ) : item.href ? (
                 <a
                   href={item.href}
-                  className="text-text-secondary hover:text-primary-600 transition-colors"
+                  className="text-secondary-400 hover:text-primary-600 transition-colors"
                 >
                   {item.label}
                 </a>
               ) : (
-                <span className="text-text-secondary">
+                <span className="text-secondary-400">
                   {item.label}
                 </span>
               )}

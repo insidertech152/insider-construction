@@ -231,7 +231,7 @@ export function DataTable<TData extends Record<string, any>>({
       cols.push({
         id: 'actions',
         header: () => (
-          <span className="text-center block text-xs font-semibold text-text-secondary">
+          <span className="text-center block text-xs font-normal text-secondary-600">
             {language === 'ar' ? 'الإجراءات' : 'Actions'}
           </span>
         ),
@@ -347,7 +347,7 @@ export function DataTable<TData extends Record<string, any>>({
     },
   });
 
-  // Density styles - Default density 56px row height with 14px 20px padding
+  // Density styles - Default density 60px row height with 20px (px-5) horizontal padding
   const densityPadding = useMemo(() => {
     switch (density) {
       case 'xl':
@@ -355,7 +355,7 @@ export function DataTable<TData extends Record<string, any>>({
       case 'lg':
         return 'py-4 px-5 text-sm';
       case 'default':
-        return 'py-3.5 px-5 text-sm';
+        return 'h-[60px] px-5 py-4 text-sm';
       case 'sm':
         return 'py-2 px-3.5 text-xs';
       case 'xs':
@@ -366,15 +366,15 @@ export function DataTable<TData extends Record<string, any>>({
   const densityHeaderPadding = useMemo(() => {
     switch (density) {
       case 'xl':
-        return 'h-12 px-6 py-3.5 text-xs font-bold';
+        return 'h-14 px-6 py-4 text-xs font-normal';
       case 'lg':
-        return 'h-11 px-5 py-3 text-xs font-bold';
+        return 'h-12 px-5 py-3 text-xs font-normal';
       case 'default':
-        return 'h-11 px-5 py-3 text-xs font-bold';
+        return 'h-12 px-5 py-3 text-xs font-normal';
       case 'sm':
-        return 'h-9 px-3.5 py-2 text-xs font-bold';
+        return 'h-9 px-3.5 py-2 text-xs font-normal';
       case 'xs':
-        return 'h-8 px-2.5 py-1.5 text-xs font-bold';
+        return 'h-8 px-2.5 py-1.5 text-xs font-normal';
     }
   }, [density]);
 
@@ -561,7 +561,7 @@ export function DataTable<TData extends Record<string, any>>({
                     <th
                       key={header.id}
                       className={cn(
-                        'font-bold text-xs select-none border-b border-border/40 text-text-primary',
+                        'font-normal text-xs select-none border-b border-border/40 text-secondary-600',
                         isNumeric ? 'text-end' : 'text-start',
                         widthClass,
                         densityHeaderPadding,
@@ -636,24 +636,26 @@ export function DataTable<TData extends Record<string, any>>({
               // Empty State
               <tr>
                 <td colSpan={table.getVisibleLeafColumns().length} className="py-12 text-center">
-                  <div className="flex flex-col items-center justify-center gap-2 max-w-sm mx-auto px-4">
-                    <div className="w-12 h-12 rounded-full bg-page-bg border border-border flex items-center justify-center text-text-muted">
-                      <MagnifyingGlass className="w-6 h-6" />
+                  <div className="min-h-[240px] flex flex-col items-center justify-center gap-2 max-w-sm mx-auto px-4">
+                    <div className="w-12 h-12 flex items-center justify-center text-secondary-400 mb-2 shrink-0">
+                      <MagnifyingGlass className="w-12 h-12" weight="light" />
                     </div>
-                    <p className="text-sm font-bold text-text-primary">
+                    <p className="text-[16px] font-semibold text-text-primary">
                       {language === 'ar' ? emptyTitleAr : emptyTitleEn}
                     </p>
-                    <p className="text-xs text-text-muted">
+                    <p className="text-[14px] text-secondary-500">
                       {language === 'ar' ? emptyDescriptionAr : emptyDescriptionEn}
                     </p>
                     {globalFilter && (
-                      <button
-                        type="button"
-                        onClick={() => setGlobalFilter('')}
-                        className="mt-2 px-3 py-1 text-xs text-primary-action hover:underline font-medium cursor-pointer"
-                      >
-                        {language === 'ar' ? 'مسح عبارة البحث' : 'Clear search'}
-                      </button>
+                      <div className="flex justify-center mt-3">
+                        <button
+                          type="button"
+                          onClick={() => setGlobalFilter('')}
+                          className="px-3.5 py-1.5 text-xs text-primary-action hover:underline font-medium cursor-pointer"
+                        >
+                          {language === 'ar' ? 'مسح عبارة البحث' : 'Clear search'}
+                        </button>
+                      </div>
                     )}
                   </div>
                 </td>

@@ -157,8 +157,8 @@ export function Sidebar({
             : '-translate-x-full lg:translate-x-0'
         )}
       >
-        {/* Top Header Block: 74px (matching topbar height exactly) - hairline under logo removed */}
-        <div className="h-[74px] shrink-0 flex items-center px-5 gap-3">
+        {/* Top Header Block: 76px (matching topbar height exactly) - hairline under logo removed */}
+        <div className="h-[76px] shrink-0 flex items-center px-5 gap-3">
           <div className="w-8 h-8 rounded-md bg-primary-action text-white flex items-center justify-center shrink-0 shadow-xs">
             <Buildings className="w-5 h-5 text-white" weight="bold" />
           </div>
@@ -186,7 +186,7 @@ export function Sidebar({
                 {/* Group Label: 11px bold near-white #F8FAFC */}
                 {group.titleAr && (
                   showGroupTitle ? (
-                    <div className="pt-5 px-5 pb-2 text-[11px] font-bold tracking-wider text-slate-100 uppercase">
+                    <div className="pt-6 px-5 pb-2 text-[11px] font-bold tracking-wider text-slate-100 uppercase">
                       {language === 'ar' ? group.titleAr : group.titleEn}
                     </div>
                   ) : (
@@ -238,8 +238,8 @@ export function Sidebar({
                           aria-expanded={hasChildren ? isOpen : undefined}
                           aria-current={isActive && !hasChildren ? 'page' : undefined}
                           className={cn(
-                            'group w-full h-11 px-5 flex items-center justify-between text-[15px] transition-colors duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-action focus-visible:ring-inset',
-                            // Item root row styling (44px height = h-11): 15px, weight 400 normal; active/open uses medium 500 (never 700)
+                            'group w-full h-12 px-5 flex items-center justify-between text-[15px] transition-colors duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-action focus-visible:ring-inset',
+                            // Item root row styling (48px height = h-12): 15px, weight 400 normal; active/open uses medium 500 (never 700)
                             isOpen
                               ? 'text-white font-medium'
                               : isActive && !hasChildren
@@ -299,7 +299,7 @@ export function Sidebar({
                                   onClick={() => handleSubItemClick(child)}
                                   aria-current={isChildActive ? 'page' : undefined}
                                   className={cn(
-                                    'relative w-full h-9 ps-12 pe-5 flex items-center justify-between text-[15px] transition-colors duration-150 cursor-pointer text-start focus:outline-none focus-visible:ring-1 focus-visible:ring-primary-action',
+                                    'relative w-full h-9 ps-[52px] pe-5 flex items-center justify-between text-[15px] transition-colors duration-150 cursor-pointer text-start focus:outline-none focus-visible:ring-1 focus-visible:ring-primary-action',
                                     // Active leaf: NO background, primary-light text, weight 500, 2x16px bar
                                     isChildActive
                                       ? 'text-sidebar-leaf-active font-medium bg-transparent'

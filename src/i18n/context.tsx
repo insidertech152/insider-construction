@@ -95,3 +95,12 @@ export function useTranslation() {
   }
   return context;
 }
+
+export function useI18n() {
+  const t = useTranslation();
+  return {
+    ...t,
+    lang: t.language,
+    dir: t.direction,
+  };
+}

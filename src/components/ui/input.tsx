@@ -118,16 +118,16 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
               value={isCurrency ? innerVal : (value ?? innerVal)}
               onChange={handleCurrencyChange}
               className={cn(
-                'w-full h-10 px-3 py-2 text-sm bg-card-bg text-text-primary placeholder:text-text-placeholder',
-                'border border-border rounded-sm transition-colors duration-150',
-                'focus:outline-none focus:border-primary-action focus:ring-2 focus:ring-primary-action/25',
+                'w-full h-9 px-3 py-2 text-sm bg-card-bg text-text-primary placeholder:text-text-placeholder',
+                'border border-border rounded-[4px] transition-all duration-150',
+                'focus:outline-none focus:border-primary-action focus:ring-4 focus:ring-primary-action/10',
                 startAddon && 'rounded-s-none',
                 endAddon && 'rounded-e-none',
                 startIcon && 'ps-9',
                 (endIcon || error || isValid) && 'pe-9',
-                disabled && 'bg-page-bg text-text-muted border-border cursor-not-allowed opacity-75',
-                error && 'border-danger-500 focus:border-danger-500 focus:ring-danger-500 bg-danger-50/20 text-danger-900',
-                isValid && !error && 'border-success-500 focus:border-success-500 focus:ring-success-500',
+                disabled && 'bg-slate-50 text-text-muted border-border cursor-not-allowed opacity-75',
+                error && 'border-danger-500 focus:border-danger-500 focus:ring-danger-500/10 bg-danger-50/10 text-danger-900',
+                isValid && !error && 'border-success-500 focus:border-success-500 focus:ring-success-500/10',
                 isCurrency && 'font-numeric tabular-nums text-start',
                 className
               )}

@@ -50,7 +50,7 @@ export function Topbar({
 
   return (
     <>
-      <header className="sticky top-0 z-30 h-[74px] bg-page-bg/70 backdrop-blur-[7px] border-0 shadow-none px-4 sm:px-8 flex items-center justify-between gap-4 transition-colors">
+      <header className="sticky top-0 z-30 h-[76px] bg-page-bg/70 backdrop-blur-[7px] border-0 shadow-none px-4 sm:px-8 flex items-center justify-between gap-4 transition-colors">
         {/* Start Section: Sidebar Toggle & Search */}
         <div className="flex items-center gap-2 sm:gap-3 flex-1 max-w-md">
           {/* Toggle Button (Collapse on desktop, Drawer on mobile): Thin hamburger line */}

@@ -92,8 +92,8 @@ export function AppShell({
           toggleButtonRef={toggleButtonRef}
         />
 
-        {/* Fluid Page Container: 40px side padding, no max-w-7xl */}
-        <main className="flex-1 px-4 sm:px-6 lg:px-10 py-6 w-full">
+        {/* Fluid Page Container: 48px side padding, 32px top padding */}
+        <main className="flex-1 px-4 sm:px-6 lg:px-12 pt-8 pb-8 w-full">
           {children}
         </main>
       </div>

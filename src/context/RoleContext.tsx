@@ -1,10 +1,12 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { UserRole } from '@/src/config/navigation';
+import { UserRole, USER_ROLES, RoleInfo } from '@/src/config/navigation';
 
 export type Permission = 'view_cost' | 'edit_project' | 'delete_record' | 'export_data';
 
-interface RoleContextType {
+export interface RoleContextType {
   activeRole: UserRole;
+  currentRole: UserRole;
+  currentRoleInfo: RoleInfo;
   setRole: (role: UserRole) => void;
   hasPermission: (permission: string) => boolean;
 }
@@ -44,8 +46,19 @@ export function RoleProvider({ children }: { children: React.ReactNode }) {
     return true;
   };
 
+  const currentRoleInfo =
+    USER_ROLES.find((r) => r.id === activeRole) || USER_ROLES[0];
+
   return (
-    <RoleContext.Provider value={{ activeRole, setRole, hasPermission }}>
+    <RoleContext.Provider
+      value={{
+        activeRole,
+        currentRole: activeRole,
+        currentRoleInfo,
+        setRole,
+        hasPermission,
+      }}
+    >
       {children}
     </RoleContext.Provider>
   );

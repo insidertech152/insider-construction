@@ -55,11 +55,11 @@ export function Select({
       >
         <SelectPrimitive.Trigger
           className={cn(
-            'flex items-center justify-between w-full h-10 px-3 py-2 text-sm bg-card-bg text-text-primary',
-            'border border-border rounded-[4px] shadow-xs transition-colors duration-150 cursor-pointer',
-            'focus:outline-none focus:border-primary-action focus:ring-2 focus:ring-primary-action/25',
-            disabled && 'bg-page-bg text-text-muted cursor-not-allowed opacity-75',
-            error && 'border-danger-500 focus:border-danger-500 focus:ring-danger-500 bg-danger-50/20 text-danger-900',
+            'flex items-center justify-between w-full h-9 px-3 py-2 text-sm bg-card-bg text-text-primary',
+            'border border-border rounded-[4px] shadow-xs transition-all duration-150 cursor-pointer',
+            'focus:outline-none focus:border-primary-action focus:ring-4 focus:ring-primary-action/10',
+            disabled && 'bg-slate-50 text-text-muted cursor-not-allowed opacity-75',
+            error && 'border-danger-500 focus:border-danger-500 focus:ring-danger-500/10 bg-danger-50/10 text-danger-900',
             className
           )}
         >

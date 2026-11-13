@@ -34,7 +34,7 @@ export function SummaryCard({
   return (
     <div
       className={cn(
-        'rounded-sm p-6 shadow-card font-sans flex flex-col justify-between transition-shadow border-0',
+        'rounded-sm p-7 shadow-card font-sans flex flex-col justify-between transition-shadow border-0',
         isDark && 'bg-[#222E3C] text-white',
         isPrimary && 'bg-gradient-to-br from-primary-600 to-primary-800 text-white',
         variant === 'white' && 'bg-card-bg text-text-primary',
